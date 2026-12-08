@@ -1,62 +1,69 @@
-# Penta Minds Student Research Community — Home Page
+# Ascend Nexus Circle (ANC) — community.pentaminds.in
 
 HTML + CSS + JavaScript (GSAP ScrollTrigger) front end, Python (Flask) API, MySQL database.
-Built from `Home_Page_Content.docx` — all 10 sections, in the document's recommended order.
+Content and page structure come from the ANC site; the look, layout and animation come from the original Penta Minds community page (navy / teal / amber, Bricolage Grotesque + Instrument Sans).
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
+cp .env.example .env                               # then set DB_* values in your environment
 
 # 1. database (needs a running MySQL 8 / MariaDB 10.6+)
 export DB_USER=root DB_PASSWORD=your-password      # Windows: set DB_USER=root
 python init_db.py                                  # creates `pentaminds` + tables
+# existing database instead: run database/migrations/001_anc_update.sql once
 
 # 2. app
 python app.py                                      # http://localhost:5000
 ```
 Production: `gunicorn -w 3 app:app` behind nginx/Caddy with HTTPS. Use a dedicated MySQL user
-with SELECT/INSERT/UPDATE on `pentaminds` (see `.env.example`).
+with SELECT/INSERT/UPDATE on `pentaminds` (see `.env.example`). See `docs/DEPLOYMENT.md` and `docs/CONTENT-GUIDE.md`.
+
+## Pages
+| Page | File |
+|---|---|
+| Home (8 sections) | `static/index.html` |
+| How it works, Divisions, Research initiative, Chapters, Events, FAQ, Contact | `static/*.html` |
+| Join (launch "notify me" form), Join the team | `static/join.html`, `static/join-team.html` |
+| One chapter, served at `/anc-<slug>` | `static/chapter.html` (filled from the `chapters` table) |
+| 404 | `static/404.html` |
+
+The header and footer are written once in `static/js/main.js`, so every page shares them.
 
 ## What is animated (GSAP + ScrollTrigger)
 | Section | Effect |
 |---|---|
-| Hero | Staggered intro; five-point network draws itself, then rotates as you scroll (labels stay upright) |
-| Why We Started | Paragraph lights up word by word (scrub) |
-| Opportunities | Cards stack and recede (sticky + scrub) |
-| Divisions | Pinned horizontal scroll with progress meter |
-| Impact | Count-up numbers (only for verified data) |
-| Chapters | Process line fills as you reach each step |
-| Join CTA | Parallax background |
-| Whole page | Scroll-progress bar, nav hides on scroll down |
+| Hero | Staggered intro; six-point network (one point per division) draws itself, then rotates as you scroll (labels stay upright) |
+| About | Lead sentence lights up word by word (scrub); four points draw in |
+| How you get in | Process line fills as you reach each step |
+| Six divisions | Pinned horizontal scroll with progress meter |
+| Stay in the circle | Parallax background |
+| Inner pages | Heading rise, cards / FAQ rows / tables reveal on scroll |
+| Whole site | Scroll-progress bar, nav hides on scroll down |
 
 Mobile (<= 960px) uses simple reveals instead of pinning. `prefers-reduced-motion` turns the scroll animation off.
+Pages still work if the GSAP scripts fail to load.
 
-## No fake data
-The document says not to publish invented statistics, events, chapters or testimonials, so the database ships **empty**.
-Until you add real rows the site shows: "Our community journey is just beginning", an empty chapter message,
-a clearly labelled *sample* event, and a labelled placeholder testimonial.
+## Content settings
+- Links, emails, policy URL and hiring form: the `C` object at the top of `static/js/main.js`.
+- Launch banner: `static/css/banner.css` + `static/js/banner.js`. Set the Instagram handle in `banner.js`. To remove it, delete its two lines from each page.
+- Chapters: insert rows in `chapters` with `slug`, `acronym`, `is_approved=1`, `status='active'`; the page appears at `/anc-<slug>`.
 
-Add real content with SQL (or any MySQL client):
 ```sql
-UPDATE site_stats SET stat_value = 120, is_verified = 1 WHERE stat_key = 'community_members';
-INSERT INTO chapters (institution_name, city, status, is_approved, introduction)
-  VALUES ('Example University', 'City', 'active', 1, 'Chapter introduction…');
-INSERT INTO events (title, category, description, event_date, event_time, location, organizer, is_published)
-  VALUES ('Intro to Research Methods', 'Research Workshop', '…', '2027-01-20', '15:00', 'Online', 'Penta Minds', 1);
-INSERT INTO testimonials (student_name, institution, division, quote, consent_given, is_approved)
-  VALUES ('Name', 'Institution', 'Tech & Web', 'Approved quote', 1, 1);
+INSERT INTO chapters (slug, acronym, institution_name, city, status, is_approved, introduction)
+  VALUES ('xyz', 'XYZ', 'Example University', 'City', 'active', 1, 'Chapter introduction…');
 ```
-Rules enforced by the API: stats need `is_verified=1`; chapters need `is_approved=1` and `status='active'`
-(leadership shows only if `show_leadership=1`); events need `is_published=1`; testimonials need both
-`consent_given=1` and `is_approved=1`.
+Rules enforced by the API: chapters need `is_approved=1` and `status='active'` (leadership shows only if `show_leadership=1`);
+stats need `is_verified=1`; events need `is_published=1`; testimonials need both `consent_given=1` and `is_approved=1`.
+No fake data is seeded: the site shows honest "Coming soon / In progress" states until real records exist.
 
 ## API
 `GET /api/stats | /api/achievements | /api/chapters | /api/events | /api/testimonials | /api/health`
-`POST /api/applications` (join form) · `POST /api/events/<id>/register`
+`POST /api/notify` (launch sign-up, the only form live now) · `POST /api/applications` · `POST /api/events/<id>/register`
 
 Forms have server-side validation, a honeypot field, duplicate-email protection and a basic per-IP rate limit.
+Applications stay closed until launch.
 
-## Not included (outside the Home page scope)
-Member Portal, President Console and Council Admin Panel (the doc's other 3 zones), email reminders,
-and attendance tracking UI. Tables for registrations/attendance are ready for them.
+## Not in this release
+Member portal, President console and admin panel.

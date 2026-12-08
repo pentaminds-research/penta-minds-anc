@@ -1,4 +1,4 @@
-"""Penta Minds Student Research Community — Flask + MySQL backend.
+"""Ascend Nexus Circle (ANC), community.pentaminds.in — Flask + MySQL backend.
 
 Serves the static site and a small JSON API. All SQL is parameterised.
 Run:  python app.py      (development)
@@ -90,6 +90,40 @@ def index():
     return send_from_directory(app.static_folder, "index.html")
 
 
+@app.get("/anc-<slug>")
+def chapter_page(slug):
+    return send_from_directory(app.static_folder, "chapter.html")
+
+
+@app.errorhandler(404)
+def not_found(e):
+    if request.path.startswith("/api/"):
+        return jerr("Not found.", 404)
+    return send_from_directory(app.static_folder, "404.html"), 404
+
+
+@app.post("/api/notify")
+def notify():
+    d = request.get_json(silent=True) or {}
+    if d.get("website"):                       # honeypot
+        return jsonify(message="Thank you! We will let you know at launch.")
+    if too_many():
+        return jerr("Too many requests. Please wait a minute and try again.", 429)
+    name, email = clean(d.get("full_name"), 120), clean(d.get("email"), 160).lower()
+    if not name:
+        return jerr("Please enter your name.")
+    if not EMAIL_RE.match(email):
+        return jerr("Enter a valid email address.")
+    if not d.get("consent"):
+        return jerr("Please tick the consent box.")
+    try:
+        query("INSERT INTO notify_signups (full_name, email, institution, consent) VALUES (%s,%s,%s,1)",
+              (name, email, clean(d.get("institution"), 160) or None), write=True)
+    except mysql.connector.IntegrityError:
+        return jsonify(message="You are already on the list. We will be in touch at launch.")
+    return jsonify(message="Thank you! We will let you know at launch."), 201
+
+
 # ---------------------------- read API ----------------------------
 @app.get("/api/stats")
 def stats():
@@ -106,7 +140,7 @@ def achievements():
 @app.get("/api/chapters")
 def chapters():
     rows = query(
-        "SELECT id, institution_name, logo_url, city, location, status, introduction, activities, "
+        "SELECT id, slug, acronym, institution_name, logo_url, city, location, status, introduction, activities, "
         "CASE WHEN show_leadership = 1 THEN leadership ELSE NULL END AS leadership "
         "FROM chapters WHERE is_approved = 1 AND status = 'active' ORDER BY institution_name"
     )
@@ -198,4 +232,4 @@ def health():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5005")), debug=os.environ.get("FLASK_DEBUG") == "1")
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=os.environ.get("FLASK_DEBUG") == "1")
