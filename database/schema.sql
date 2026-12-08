@@ -1,4 +1,4 @@
--- Penta Minds Student Research Community — MySQL schema
+-- Ascend Nexus Circle (Penta Minds Research Council) — MySQL schema
 -- Run:  mysql -u root -p < database/schema.sql     (or: python init_db.py)
 -- No fake data is seeded: the website shows honest empty states until real,
 -- verified records are inserted (see README.md).
@@ -7,19 +7,6 @@ CREATE DATABASE IF NOT EXISTS pentaminds
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE pentaminds;
 
-
-CREATE DATABASE login_db;
-
-USE login_db;
-
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-select * from users;
 
 -- Verified headline numbers. A row is public only if is_verified = 1 AND stat_value IS NOT NULL.
 CREATE TABLE IF NOT EXISTS site_stats (
@@ -48,6 +35,8 @@ CREATE TABLE IF NOT EXISTS achievements (
 
 CREATE TABLE IF NOT EXISTS chapters (
   id               INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  slug             VARCHAR(60)  NULL UNIQUE,   -- chapter address: community.pentaminds.in/anc-<slug>
+  acronym          VARCHAR(20)  NULL,
   institution_name VARCHAR(180) NOT NULL,
   logo_url         VARCHAR(300) NULL,
   city             VARCHAR(100) NULL,
@@ -115,4 +104,14 @@ CREATE TABLE IF NOT EXISTS join_applications (
   status      ENUM('new','reviewing','approved','declined') NOT NULL DEFAULT 'new',
   created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_app_email (email)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS notify_signups (
+  id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  full_name   VARCHAR(120) NOT NULL,
+  email       VARCHAR(160) NOT NULL,
+  institution VARCHAR(160) NULL,
+  consent     TINYINT(1) NOT NULL DEFAULT 0,
+  created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_notify_email (email)
 ) ENGINE=InnoDB;
