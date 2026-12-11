@@ -14,8 +14,8 @@
     terms: "https://go.pentaminds.in/terms",
     ig: "https://anc.pentaminds.in/instagram",
     igHandle: "@ascendnexucircle",
-    li: "https://linkedin.com/company/pentaminds-research",
-    cig: "https://instagram.com/pentaminds_in",
+    li: "https://go.pentaminds.in/linkedin",
+    cig: "https://go.pentaminds.in/instagram",
     web: "https://pentaminds.in",
     // LAUNCH SWITCH: set applicationsOpen to true on launch day.
     // The notify-me form is then replaced by a link to the full application form,
@@ -56,7 +56,7 @@
   /* ---------- header ---------- */
   const NAV = [
     ["About", "/#about"],
-    ["How it works", "/how-it-works.html"],
+    ["How It Works", "/how-it-works.html"],
     ["Divisions", "/divisions.html"],
     ["Chapters", "/chapters.html"],
     ["Events", "/events.html"],
@@ -87,12 +87,12 @@
     ftr.innerHTML = `
       <div class="wrap">
         <div class="cols">
-          <div><h3>Ascend Nexus Circle</h3><p>Ascend. Connect. Discover.</p><p>An internal wing of <a href="${C.web}" rel="noopener">Penta Minds Research Council (PMRC)</a>.</p><p class="scope">PMRC is a council for research on technologies of all kinds, with no single focus. AI is its current focus only because it is the most prominent emerging technology right now.</p></div>
-          <div><h3>Explore</h3><p><a href="/how-it-works.html">How it works</a></p><p><a href="/divisions.html">Divisions</a></p><p><a href="/research.html">Research initiative</a></p><p><a href="/join-team.html">Join the team</a></p><p><a href="https://community.pentaminds.in">community.pentaminds.in</a></p></div>
-          <div><h3>Connect</h3><p><a href="mailto:${C.email}">${C.email}</a></p><p><a href="${C.ig}" rel="noopener">Instagram: ${C.igHandle}</a></p><p><a href="${C.li}" rel="noopener">Council on LinkedIn</a></p><p><a href="${C.cig}" rel="noopener">Council on Instagram</a></p><p><a href="/contact.html">All official mailboxes</a></p></div>
-          <div><h3>Policies</h3><p><a href="${C.policy}" rel="noopener">Privacy Policy</a></p><p><a href="${C.coc}" rel="noopener">Code of Conduct</a></p><p><a href="${C.terms}" rel="noopener">Terms</a></p></div>
+          <div><h3>Ascend Nexus Circle</h3><p>Ascend. Connect. Discover.</p><p>An internal wing of <a href="${C.web}" rel="noopener">Penta Minds Research Council (PMRC)</a>.</p></div>
+          <div><h3>Explore</h3><p><a href="/how-it-works.html">How It Works</a></p><p><a href="/divisions.html">Divisions</a></p><p><a href="/research.html">Research Programs</a></p><p><a href="/join-team.html">Join the team</a></p><p><a href="https://community.pentaminds.in">community.pentaminds.in</a></p></div>
+          <div><h3>Connect</h3><p><a href="mailto:${C.email}">${C.email}</a></p><p><a href="${C.ig}" rel="noopener">Instagram: ${C.igHandle}</a></p><p><a href="${C.li}" rel="noopener">Council on LinkedIn</a></p><p><a href="${C.cig}" rel="noopener">Council on Instagram</a></p><p><a href="/contact.html">All mailboxes</a></p></div>
+          <div><h3>Policies</h3><p><a href="${C.policy}" rel="noopener">Privacy Policy</a></p><p><a href="${C.coc}" rel="noopener">Code of Conduct</a></p><p><a href="${C.terms}" rel="noopener">Terms and Conditions</a></p></div>
         </div>
-        <p class="small">&copy; ${new Date().getFullYear()} Ascend Nexus Circle, a community of Penta Minds Research Council (PMRC).</p>
+        <p class="small">&copy; ${new Date().getFullYear()} Ascend Nexus Circle, a wing of Penta Minds Research Council (PMRC).</p>
       </div>`;
   }
 
@@ -262,7 +262,7 @@
   if (hero) {
     const NS = "http://www.w3.org/2000/svg";
     const cx = 260, cy = 260, R = 175;
-    const labels = ["Communications", "Research", "Community", "Events", "Outreach", "Content"];
+    const labels = ["Communications", "Research", "Community", "Events", "Outreach", "Media"];
     const colors = ["var(--amber)", "var(--teal)", "#ffffff", "var(--amber)", "var(--teal)", "#ffffff"];
     const N = labels.length, STEP = 360 / N;
     const pts = labels.map((_, i) => {
