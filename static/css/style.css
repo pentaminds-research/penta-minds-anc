@@ -9,12 +9,12 @@
   --text: #16243a;
   --muted: #53647d;
   --teal: #19b3a1;
-  --teal-d: #0e8a7b;
+  --teal-d: #0b7569; /* darkened for WCAG AA text contrast on light backgrounds */
   --amber: #f4a62a;
   --line: rgba(10, 26, 48, .14);
   --r: 14px;
-  --font-d: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-b: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-d: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-b: "Instrument Sans Variable", "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -72,9 +72,21 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--amber);
+  outline: 3px solid var(--ink-3);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* dark surfaces get the amber ring; light surfaces get navy (amber fails contrast on light) */
+.nav :focus-visible,
+.hero :focus-visible,
+.page-hero :focus-visible,
+.divisions :focus-visible,
+.join :focus-visible,
+.footer :focus-visible,
+.anc-banner :focus-visible,
+.div-card:focus-visible {
+  outline-color: var(--amber);
 }
 
 .wrap {
@@ -1234,3 +1246,53 @@ details a {
 .steps + .note {
   margin-top: 2.5rem;
 }
+
+
+/* ===== Launch-readiness additions ===== */
+.brand img { height: 34px; width: auto; display: block; }
+@media (max-width: 520px) { .brand span { font-size: 1rem; } .brand img { height: 30px; } }
+
+.page-hero .lede strong { color: #fff; }
+.join p a { color: var(--amber); font-weight: 600; }
+
+/* divisions: cards that link to the divisions page / expanded cards */
+a.div-card { color: inherit; text-decoration: none; transition: transform .2s, border-color .2s; }
+a.div-card:hover { transform: translateY(-4px); border-color: var(--amber); }
+.div-card { scroll-margin-top: calc(90px + env(safe-area-inset-top, 0px)); }
+.div-card .typical { margin: 1rem 0 0; padding: 0 0 0 1.1rem; color: #b4c4da; font-size: .98rem; display: grid; gap: .25rem; }
+.div-card .typical-h, .div-card .fit strong { display: block; font: 600 .78rem var(--font-b); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); margin-top: 1.1rem; }
+.div-card .fit { margin-top: 0; }
+.div-grid .div-card { min-height: 0; }
+.div-grid .div-card .n { margin-bottom: 0; font-size: 3.4rem; }
+.rank-note { margin-top: 2rem; padding: 1rem 1.25rem; border-left: 4px solid var(--teal-d); background: #fff; border-radius: 0 var(--r) var(--r) 0; max-width: 62ch; color: var(--text); }
+
+/* two joining paths */
+.join-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem 4rem; margin-top: 2rem; }
+.join-paths h3 { margin: 0; }
+.join-paths .steps { margin-top: 1.25rem; }
+.lede-dark { color: var(--muted); max-width: 62ch; }
+
+/* what to expect + role cards */
+.expect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .98rem; display: grid; gap: .3rem; }
+.card .more { margin-top: auto; font-weight: 600; }
+.role-card dl { margin: .5rem 0 0; display: grid; gap: .75rem; }
+.role-card dt { font: 600 .78rem var(--font-b); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.role-card dd { margin: .1rem 0 0; color: var(--text); font-size: .98rem; }
+.role-card .lead { color: var(--text); }
+.callout { display: flex; gap: .75rem; align-items: center; padding: 1.1rem 1.4rem; max-width: 760px; border: 2px solid var(--ink); border-radius: var(--r); background: #fff; font: 700 1.15rem var(--font-d); margin-bottom: 1.5rem; }
+.callout::before { content: ""; width: .8rem; height: .8rem; border-radius: 50%; background: var(--amber); flex: none; }
+
+/* contact mailboxes */
+.mail-list { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.mail-list span { display: block; font-size: .85rem; color: var(--muted); }
+.mail-list a { word-break: break-all; }
+
+.form-card .hint { font-weight: 400; font-size: .85rem; color: var(--muted); }
+.eligibility { max-width: 640px; margin: 0 0 1.5rem; padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--teal-d); border-radius: 0 var(--r) var(--r) 0; color: var(--text); }
+.footer .scope { font-size: .88rem; color: #7f93b0; max-width: 40ch; margin-top: .8rem; }
+.skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: #fff; color: var(--ink); padding: .7rem 1rem; border-radius: 0 0 8px 0; font-weight: 600; }
+.skip:focus { left: 0; outline-color: var(--ink-3); }
+
+.div-card { color: #fff; }
+.div-card h3 { color: #fff; }
