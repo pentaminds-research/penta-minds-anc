@@ -11,15 +11,24 @@
 <meta property="og:site_name" content="Ascend Nexus Circle">
 <meta property="og:title" content="Join | Ascend Nexus Circle">
 <meta property="og:description" content="Student research community of Penta Minds Research Council, with a chapter at every participating institution.">
-<meta property="og:image" content="https://ik.imagekit.io/pmrc/assets/anc/logo/anc-logo.png">
-<meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta property="og:url" content="https://community.pentaminds.in/join.html">
+<meta property="og:image" content="https://community.pentaminds.in/img/anc-social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ascend Nexus Circle: the student community of Penta Minds Research Council">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Join | Ascend Nexus Circle">
+<meta name="twitter:description" content="Student research community of Penta Minds Research Council, with a chapter at every participating institution.">
+<meta name="twitter:image" content="https://community.pentaminds.in/img/anc-social-preview.png">
+<meta name="twitter:image:alt" content="Ascend Nexus Circle: the student community of Penta Minds Research Council">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/banner.css">
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
 <header class="nav" id="nav"></header>
@@ -28,17 +37,20 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Join Ascend Nexus Circle</h1>
-    <p class="lede">Applications are closed until launch. Leave your details and we will notify you when they open.</p>
+    <p class="lede"><span data-open-text="Applications for Ascend Nexus Circle are open. Use the application form to apply.">Applications for Ascend Nexus Circle are not open yet. Leave your details and we will email you the day they open. There is no fee.</span></p>
   </div>
 </section>
 <section class="section light">
   <div class="wrap">
+    <p class="eligibility"><strong>Who can apply:</strong> students in Grades 10–12, whether you study at a participating institution or are a general student.</p>
     <form id="notifyForm" class="form-card" novalidate>
       <label>Full name *<input name="full_name" required maxlength="120" autocomplete="name"></label>
       <label>Email *<input type="email" name="email" required maxlength="160" autocomplete="email"></label>
       <label>Institution<input name="institution" maxlength="160"></label>
+      <label>I am a... <span class="hint">(optional)</span><select name="applicant_type"><option value="">Select…</option><option value="participating_institution">Student at a participating institution</option><option value="general_student">General student</option></select></label>
+      <label>Division that interests you <span class="hint">(optional)</span><select name="division_interest"><option value="">Select…</option><option value="Research & Programs">Research &amp; Programs</option><option value="Community & Chapters">Community &amp; Chapters</option><option value="Engagements & Outreach">Engagements &amp; Outreach</option><option value="Events & Operations">Events &amp; Operations</option><option value="Content & Media">Content &amp; Media</option><option value="Communications & Management">Communications &amp; Management</option></select></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="chk"><input type="checkbox" name="consent" required> <span>I agree to be contacted about the launch. See the <a href="https://policy.pentaminds.in">privacy policy</a>.</span></label>
+      <label class="chk"><input type="checkbox" name="consent" required> <span>I agree that ANC may email me about the launch and about my application. My details are used only for this purpose, as set out in the <a href="https://go.pentaminds.in/privacy" rel="noopener">Privacy Policy</a>. For privacy questions, write to <a href="mailto:legal@anc.pentaminds.in">legal@anc.pentaminds.in</a>.</span></label>
       <p class="form-msg" role="status" aria-live="polite"></p>
       <button class="btn btn-teal" type="submit">Notify me</button>
     </form>
@@ -48,9 +60,9 @@
 
 <footer class="footer" id="ftr"></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="/js/main.js"></script>
-<script src="/js/banner.js"></script>
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/js/main.js"></script>
+<script defer src="/js/banner.js"></script>
 </body>
 </html>
