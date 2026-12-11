@@ -5,15 +5,29 @@
   /* ---------- Content settings: edit links, emails and the hiring form here ---------- */
   const C = {
     logo: "https://ik.imagekit.io/pmrc/assets/anc/logo/anc-logo.png",
-    email: "community@pentaminds.in",
-    legal: "legal@anc.pentaminds.in",
-    policy: "https://policy.pentaminds.in",
-    ig: "https://instagram.com/ascendnexuscircle",
+    // official mailboxes
+    email: "writeus@anc.pentaminds.in",      // general
+    legal: "legal@anc.pentaminds.in",        // privacy & legal
+    // official links
+    policy: "https://go.pentaminds.in/privacy",
+    coc: "https://go.pentaminds.in/coc",
+    terms: "https://go.pentaminds.in/terms",
+    ig: "https://anc.pentaminds.in/instagram",
+    igHandle: "@ascendnexucircle",
     li: "https://linkedin.com/company/pentaminds-research",
     cig: "https://instagram.com/pentaminds_in",
     web: "https://pentaminds.in",
-    hire: "", // paste the hiring form link here to switch the "Apply" button on
+    // LAUNCH SWITCH: set applicationsOpen to true on launch day.
+    // The notify-me form is then replaced by a link to the full application form,
+    // and every [data-notify-cta] button becomes "Apply now".
+    applicationsOpen: false,
+    applyUrl: "https://anc.pentaminds.in/join",
+    // core team (Join the team) application form; mailto is the fallback if this is ever emptied
+    hire: "https://anc.pentaminds.in/join-core",
+    hireFallback: "mailto:writeus@anc.pentaminds.in",
   };
+  const applicationsOpen = C.applicationsOpen === true && !!C.applyUrl;
+
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -54,14 +68,14 @@
     const here = location.pathname.replace(/\/$/, "") || "/";
     nav.innerHTML = `
       <a class="brand" href="/" aria-label="Ascend Nexus Circle home">
-        <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><polygon points="20,3 34.7,11.5 34.7,28.5 20,37 5.3,28.5 5.3,11.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="3" r="3" fill="var(--amber)"/><circle cx="34.7" cy="11.5" r="3" fill="var(--teal)"/><circle cx="34.7" cy="28.5" r="3" fill="currentColor"/><circle cx="20" cy="37" r="3" fill="var(--amber)"/><circle cx="5.3" cy="28.5" r="3" fill="var(--teal)"/><circle cx="5.3" cy="11.5" r="3" fill="currentColor"/></svg>
+<img src="${C.logo}" alt="" height="34" decoding="async">
         <span>Ascend Nexus Circle</span>
       </a>
       <nav aria-label="Primary" id="primaryNav">
         <ul>${NAV.map(([t, u]) => `<li><a href="${u}"${u === here ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
         <div class="nav-actions">
-          <a class="btn btn-ghost btn-sm" href="/join-team.html">Join the team</a>
-          <a class="btn btn-amber btn-sm" href="/join.html">Get notified</a>
+          <a class="btn btn-ghost btn-sm" href="/join-team.html"${here === "/join-team.html" ? ' aria-current="page"' : ""}>Join the team</a>
+          <a class="btn btn-amber btn-sm" href="/join.html" data-notify-cta>Get notified</a>
         </div>
       </nav>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span></button>`;
@@ -73,10 +87,10 @@
     ftr.innerHTML = `
       <div class="wrap">
         <div class="cols">
-          <div><h3>Ascend Nexus Circle</h3><p>Ascend. Connect. Discover.</p><p>An internal wing of <a href="${C.web}" rel="noopener">Penta Minds Research Council (PMRC)</a>.</p></div>
-          <div><h3>Explore</h3><p><a href="/how-it-works.html">How it works</a></p><p><a href="/divisions.html">Divisions</a></p><p><a href="/research.html">Research initiative</a></p><p><a href="/join-team.html">Join the team</a></p></div>
-          <div><h3>Connect</h3><p><a href="mailto:${C.email}">${C.email}</a></p><p><a href="${C.ig}" rel="noopener">Instagram: @ascendnexuscircle</a></p><p><a href="${C.li}" rel="noopener">Council on LinkedIn</a></p><p><a href="${C.cig}" rel="noopener">Council on Instagram</a></p></div>
-          <div><h3>Policies</h3><p><a href="${C.policy}" rel="noopener">Privacy Policy</a></p><p><a href="${C.policy}" rel="noopener">Code of Conduct</a></p><p><a href="${C.policy}" rel="noopener">Terms</a></p></div>
+          <div><h3>Ascend Nexus Circle</h3><p>Ascend. Connect. Discover.</p><p>An internal wing of <a href="${C.web}" rel="noopener">Penta Minds Research Council (PMRC)</a>.</p><p class="scope">PMRC is a council for research on technologies of all kinds, with no single focus. AI is its current focus only because it is the most prominent emerging technology right now.</p></div>
+          <div><h3>Explore</h3><p><a href="/how-it-works.html">How it works</a></p><p><a href="/divisions.html">Divisions</a></p><p><a href="/research.html">Research initiative</a></p><p><a href="/join-team.html">Join the team</a></p><p><a href="https://community.pentaminds.in">community.pentaminds.in</a></p></div>
+          <div><h3>Connect</h3><p><a href="mailto:${C.email}">${C.email}</a></p><p><a href="${C.ig}" rel="noopener">Instagram: ${C.igHandle}</a></p><p><a href="${C.li}" rel="noopener">Council on LinkedIn</a></p><p><a href="${C.cig}" rel="noopener">Council on Instagram</a></p><p><a href="/contact.html">All official mailboxes</a></p></div>
+          <div><h3>Policies</h3><p><a href="${C.policy}" rel="noopener">Privacy Policy</a></p><p><a href="${C.coc}" rel="noopener">Code of Conduct</a></p><p><a href="${C.terms}" rel="noopener">Terms</a></p></div>
         </div>
         <p class="small">&copy; ${new Date().getFullYear()} Ascend Nexus Circle, a community of Penta Minds Research Council (PMRC).</p>
       </div>`;
@@ -84,15 +98,28 @@
 
   /* ---------- menu ---------- */
   const menuBtn = $("#menuToggle"), navPanel = $("#primaryNav");
-  const setMenu = (open) => {
+  const setMenu = (open, returnFocus) => {
     navPanel.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) { const f = $("a", navPanel); if (f) setTimeout(() => f.focus(), 50); }
+    else if (returnFocus) menuBtn.focus();
   };
   if (menuBtn && navPanel) {
     menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
     $$("a", navPanel).forEach((a) => a.addEventListener("click", () => setMenu(false)));
-    addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+    addEventListener("keydown", (e) => {
+      const open = menuBtn.getAttribute("aria-expanded") === "true";
+      if (!open) return;
+      if (e.key === "Escape") { setMenu(false, true); return; }
+      if (e.key === "Tab") { // keep keyboard focus inside the open menu
+        const items = [menuBtn, ...$$("a", navPanel)];
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
   }
 
   /* ---------- scroll progress + nav behaviour (works with or without GSAP) ---------- */
@@ -105,7 +132,7 @@
     if (nav) {
       nav.classList.toggle("solid", y > 40);
       const open = menuBtn && menuBtn.getAttribute("aria-expanded") === "true";
-      nav.style.transform = y > 400 && y > lastY && !open ? "translateY(-110%)" : "none";
+      nav.style.transform = !reduced && y > 400 && y > lastY && !open && !nav.matches(":focus-within") ? "translateY(-110%)" : "none";
     }
     lastY = y;
   };
@@ -113,10 +140,29 @@
   if (bar && reduced) bar.style.transform = "scaleX(1)";
   onScroll();
 
+  /* ---------- launch switch: notify-me now, application form after launch ---------- */
+  if (applicationsOpen) {
+    $$("[data-notify-cta]").forEach((a) => { a.href = C.applyUrl; a.textContent = a.dataset.openLabel || "Apply now"; });
+    $$("[data-open-text]").forEach((n) => { n.textContent = n.dataset.openText; });
+  }
+
   /* ---------- launch "notify me" form ---------- */
   const nf = $("#notifyForm");
-  if (nf) {
+  if (nf && applicationsOpen) {
+    const panel = el("div", "form-card");
+    panel.appendChild(el("p", null, "Applications for Ascend Nexus Circle are open. Use the application form to apply."));
+    const b = el("a", "btn btn-teal", "Open the application form"); b.href = C.applyUrl;
+    panel.appendChild(b);
+    nf.replaceWith(panel);
+  } else if (nf) {
     const msg = $(".form-msg", nf);
+    const thanks = (existing) => {
+      msg.textContent = "";
+      msg.append(existing ? "You are already on the list. We will email you when applications open. Follow " : "Thank you. You are on the list, and we will email you when applications open. Follow ");
+      const a = el("a", null, C.igHandle); a.href = C.ig; a.rel = "noopener";
+      msg.append(a, " for updates.");
+      msg.classList.add("ok");
+    };
     nf.addEventListener("submit", async (e) => {
       e.preventDefault();
       msg.className = "form-msg";
@@ -130,7 +176,7 @@
       const res = await api("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       submit.disabled = false;
       if (res.ok) {
-        msg.textContent = res.data.message || "Thank you! We will let you know at launch."; msg.classList.add("ok");
+        thanks(res.data.status === "exists");
         nf.reset();
       } else {
         msg.textContent = res.data.error || (res.status === 0 ? "Could not send. Please try again or write to " + C.email : "Something went wrong. Try again.");
@@ -143,13 +189,7 @@
   const hb = $("#hireBtn");
   if (hb) {
     if (C.hire) { hb.href = C.hire; }
-    else {
-      const p = el("p", "note");
-      p.append("The application form for these roles opens soon. Follow ");
-      const a = el("a", null, "@ascendnexuscircle"); a.href = C.ig;
-      p.append(a, " for the announcement.");
-      hb.replaceWith(p);
-    }
+    else { hb.href = C.hireFallback; hb.textContent = "Email us to apply"; } // never a bare "#"
   }
 
   /* ---------- dynamic data (MySQL via Flask) ---------- */
@@ -209,8 +249,8 @@
 
   if (!hasGSAP) {
     // page stays fully usable without animation
-    $$("#steps li").forEach((li) => li.classList.add("on"));
-    const f = $("#stepsFill"); if (f) f.style.transform = "scaleY(1)";
+    $$(".steps li").forEach((li) => li.classList.add("on"));
+    $$(".steps-line i").forEach((f) => { f.style.transform = "scaleY(1)"; });
     return;
   }
 
@@ -305,11 +345,12 @@
     if (rt) gsap.to("#revealText .rw", { opacity: 1, stagger: 0.5, ease: "none", scrollTrigger: { trigger: "#revealText", start: "top 80%", end: "bottom 45%", scrub: true } });
     if ($(".why-points")) gsap.from(".why-points li", { scaleX: 0, transformOrigin: "0 50%", stagger: 0.1, duration: 0.8, ease: "power2.out", scrollTrigger: { trigger: ".why-points", start: "top 85%", once: true } });
 
-    // process line fills as you reach each step
-    if ($("#steps")) {
-      gsap.to("#stepsFill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#steps", start: "top 70%", end: "bottom 60%", scrub: true } });
-      $$("#steps li").forEach((li) => ScrollTrigger.create({ trigger: li, start: "top 68%", toggleClass: { targets: li, className: "on" } }));
-    }
+    // process line fills as you reach each step (works for every .steps list on the page)
+    $$(".steps").forEach((list) => {
+      const fill = $(".steps-line i", list);
+      if (fill) gsap.to(fill, { scaleY: 1, ease: "none", scrollTrigger: { trigger: list, start: "top 70%", end: "bottom 60%", scrub: true } });
+      $$("li", list).forEach((li) => ScrollTrigger.create({ trigger: li, start: "top 68%", toggleClass: { targets: li, className: "on" } }));
+    });
 
     // join CTA parallax
     if ($("#join")) gsap.to(".join-bg", { yPercent: 14, ease: "none", scrollTrigger: { trigger: "#join", start: "top bottom", end: "bottom top", scrub: true } });
@@ -356,8 +397,8 @@
   });
 
   mm.add("(prefers-reduced-motion: reduce)", () => {
-    $$("#steps li").forEach((li) => li.classList.add("on"));
-    const f = $("#stepsFill"); if (f) f.style.transform = "scaleY(1)";
+    $$(".steps li").forEach((li) => li.classList.add("on"));
+    $$(".steps-line i").forEach((f) => { f.style.transform = "scaleY(1)"; });
   });
 
   addEventListener("load", () => ScrollTrigger.refresh());
