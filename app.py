@@ -63,6 +63,11 @@ def too_many(limit=8, window=60):
     return False
 
 
+APPLICANT_TYPES = {"participating_institution", "general_student"}
+DIVISIONS = {
+    "Research & Programs", "Community & Chapters", "Engagements & Outreach",
+    "Events & Operations", "Content & Media", "Communications & Management",
+}
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
 
 
@@ -105,8 +110,8 @@ def not_found(e):
 @app.post("/api/notify")
 def notify():
     d = request.get_json(silent=True) or {}
-    if d.get("website"):                       # honeypot
-        return jsonify(message="Thank you! We will let you know at launch.")
+    if d.get("website"):                       # honeypot: pretend success
+        return jsonify(status="created"), 201
     if too_many():
         return jerr("Too many requests. Please wait a minute and try again.", 429)
     name, email = clean(d.get("full_name"), 120), clean(d.get("email"), 160).lower()
@@ -116,12 +121,19 @@ def notify():
         return jerr("Enter a valid email address.")
     if not d.get("consent"):
         return jerr("Please tick the consent box.")
+    applicant = clean(d.get("applicant_type"), 40)
+    division = clean(d.get("division_interest"), 80)
+    if applicant and applicant not in APPLICANT_TYPES:     # optional, but must be a known value
+        return jerr("Please choose one of the listed options.")
+    if division and division not in DIVISIONS:
+        return jerr("Please choose one of the listed divisions.")
     try:
-        query("INSERT INTO notify_signups (full_name, email, institution, consent) VALUES (%s,%s,%s,1)",
-              (name, email, clean(d.get("institution"), 160) or None), write=True)
+        query("INSERT INTO notify_signups (full_name, email, institution, applicant_type, division_interest, consent) "
+              "VALUES (%s,%s,%s,%s,%s,1)",
+              (name, email, clean(d.get("institution"), 160) or None, applicant or None, division or None), write=True)
     except mysql.connector.IntegrityError:
-        return jsonify(message="You are already on the list. We will be in touch at launch.")
-    return jsonify(message="Thank you! We will let you know at launch."), 201
+        return jsonify(status="exists"), 200
+    return jsonify(status="created"), 201
 
 
 # ---------------------------- read API ----------------------------

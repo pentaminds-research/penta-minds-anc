@@ -12,7 +12,7 @@ cp .env.example .env                               # then set DB_* values in you
 # 1. database (needs a running MySQL 8 / MariaDB 10.6+)
 export DB_USER=root DB_PASSWORD=your-password      # Windows: set DB_USER=root
 python init_db.py                                  # creates `pentaminds` + tables
-# existing database instead: run database/migrations/001_anc_update.sql once
+# existing database instead: run database/migrations/001_anc_update.sql and 002_notify_fields.sql once
 
 # 2. app
 python app.py                                      # http://localhost:5000
@@ -45,8 +45,11 @@ The header and footer are written once in `static/js/main.js`, so every page sha
 Mobile (<= 960px) uses simple reveals instead of pinning. `prefers-reduced-motion` turns the scroll animation off.
 Pages still work if the GSAP scripts fail to load.
 
+## Self-hosting
+GSAP and both fonts are served from `static/vendor/` and `static/fonts/` (no CDN). See `docs/DEPLOYMENT.md` and `deploy/nginx.conf.example` for headers and rate limiting.
+
 ## Content settings
-- Links, emails, policy URL and hiring form: the `C` object at the top of `static/js/main.js`.
+- Links, mailboxes, policy URLs, launch switch (`applicationsOpen`) and hiring form: the `C` object at the top of `static/js/main.js`.
 - Launch banner: `static/css/banner.css` + `static/js/banner.js`. Set the Instagram handle in `banner.js`. To remove it, delete its two lines from each page.
 - Chapters: insert rows in `chapters` with `slug`, `acronym`, `is_approved=1`, `status='active'`; the page appears at `/anc-<slug>`.
 
@@ -63,7 +66,7 @@ No fake data is seeded: the site shows honest "Coming soon / In progress" states
 `POST /api/notify` (launch sign-up, the only form live now) · `POST /api/applications` · `POST /api/events/<id>/register`
 
 Forms have server-side validation, a honeypot field, duplicate-email protection and a basic per-IP rate limit.
-Applications stay closed until launch.
+Applications stay closed until launch; flip `applicationsOpen` in `main.js` (see `docs/CONTENT-GUIDE.md`).
 
 ## Not in this release
 Member portal, President console and admin panel.
