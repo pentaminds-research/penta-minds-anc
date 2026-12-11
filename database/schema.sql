@@ -111,6 +111,8 @@ CREATE TABLE IF NOT EXISTS notify_signups (
   full_name   VARCHAR(120) NOT NULL,
   email       VARCHAR(160) NOT NULL,
   institution VARCHAR(160) NULL,
+  applicant_type    VARCHAR(40) NULL,   -- participating_institution | general_student
+  division_interest VARCHAR(80) NULL,   -- one of the six divisions
   consent     TINYINT(1) NOT NULL DEFAULT 0,
   created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_notify_email (email)
